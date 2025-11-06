@@ -1,31 +1,34 @@
-<!DOCTYPE html> <html lang="en"> 
-  <head> 
-  <meta charset="UTF-8" /> 
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Cosmic Birthday for KITTY</title><!-- Page Description -->
-<meta name="description" content="Celebrate Kittu's birthday with a cosmic twist! Check out the star map and planetary alignment created just for her special day.">
+  <title>Cosmic Birthday for RIYA</title>
+  
+  <!-- Page Description -->
+  <meta name="description" content="Celebrate Riya's birthday with a cosmic twist! Check out the star map and planetary alignment created just for her special day.">
 
-<!-- Keywords -->
-<meta name="keywords" content="Birthday, Kittu, Star Map, Cosmic Birthday, Planets, Constellation, Personalized Birthday, Universe Celebration">
+  <!-- Keywords -->
+  <meta name="keywords" content="Birthday, Riya, Star Map, Cosmic Birthday, Planets, Constellation, Personalized Birthday, Universe Celebration">
 
-<!-- Author -->
-<meta name="author" content="Deep_learners">
+  <!-- Author -->
+  <meta name="author" content="Deep_learners">
 
-<!-- Open Graph / Social Sharing -->
-<meta property="og:title" content="Cosmic Birthday for Kittu" />
-<meta property="og:description" content="The universe aligned for Kittu's special day! Explore her personalized star map and celebrate the cosmic way." />
-<meta property="og:type" content="website" />
-<meta property="og:image" content="https://specialbirthday.github.io/special/a.png" />
-<meta property="og:url" content="https://specialbirthday.github.io/special/" />
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="Cosmic Birthday for Riya" />
+  <meta property="og:description" content="The universe aligned for Riya's special day! Explore her personalized star map and celebrate the cosmic way." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://specialbirthday.github.io/special/a.png" />
+  <meta property="og:url" content="https://specialbirthday.github.io/special/" />
 
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Cosmic Birthday for Kittu" />
-<meta name="twitter:description" content="Explore Kittu's personalized cosmic birthday star map and celebrate the universe aligning for her special day!" />
-<meta name="twitter:image" content="https://specialbirthday.github.io/special/a.png" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cosmic Birthday for Riya" />
+  <meta name="twitter:description" content="Explore Riya's personalized cosmic birthday star map and celebrate the universe aligning for her special day!" />
+  <meta name="twitter:image" content="https://specialbirthday.github.io/special/a.png" />
 
-<!-- Theme Color (for mobile browsers) -->
-<meta name="theme-color" content="#1a1a2e">
+  <!-- Theme Color -->
+  <meta name="theme-color" content="#1a1a2e">
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cormorant+Garamond:ital,wght@0,400;1,300&display=swap');
@@ -133,25 +136,24 @@
   </style>
 </head>
 <body>
-  <!-- Soft nebulae -->
   <div class="nebula" id="neb1"></div>
   <div class="nebula" id="neb2"></div>
   <div class="nebula" id="neb3"></div>
 
-  <div class="loading" id="loading">✨ Aligning the cosmos for KITTY...</div>
+  <div class="loading" id="loading">✨ Aligning the cosmos for RIYA...</div>
 
   <div id="ui" class="hidden">
     <div class="card">
-      <h1>✨ KITTY ✨</h1>
+      <h1>✨ RIYA ✨</h1>
       <div class="poem">
-        On your birthday, October 21,<br>
+        On your birthday, November 6,<br>
         the stars shone just for you.<br>
         Planets gathered in silent grace—<br>
         a sky both real and magical.
       </div>
       <div class="meta">
-        Real sky map for <strong>October 21, 2025 • 8:00 PM IST</strong><br>
-        Above <strong>Roorkee, India</strong> • 29.87°N, 77.89°E
+        Real sky map for <strong>November 6, 2025 • 8:00 PM IST</strong><br>
+        Above <strong>Dehradoon, India</strong> • 29.87°N, 77.89°E
       </div>
     </div>
   </div>
@@ -164,10 +166,10 @@
 
   <script>
     const CONFIG = {
-      name: "KITTY",
+      name: "RIYA",
       year: 2025,
-      month: 10,
-      day: 21,
+      month: 11,  // November
+      day: 6,
       hour: 20,
       lat: 29.87,
       lon: 77.89
@@ -221,7 +223,6 @@
       const colors = [];
       const sizes = [];
 
-      // Add 2000 background stars
       for (let i = 0; i < 2000; i++) {
         const r = 30 + Math.random() * 20;
         const theta = Math.acos(2 * Math.random() - 1);
@@ -236,7 +237,6 @@
         sizes.push(0.2 + Math.random() * 0.3);
       }
 
-      // Add bright named stars
       STARS.forEach(([ra, dec, mag]) => {
         const r = 25;
         const theta = (90 - dec) * Math.PI / 180;
@@ -247,7 +247,6 @@
         positions.push(x, y, z);
 
         const brightness = Math.max(0.6, (2.0 - mag) / 2.0);
-        // Slightly blue-white for realism
         colors.push(brightness, brightness * 0.95, brightness * 0.9);
         sizes.push(0.6 + (2.0 - mag) * 0.3);
       });
@@ -314,10 +313,9 @@
           const vec = Astronomy.GeoVector(p.name, time, true);
           if (!vec || !isFinite(vec.x)) return;
 
-          const scale = 0.08; // Reduced scale for realism
+          const scale = 0.08;
           const pos = new THREE.Vector3(vec.x * scale, vec.y * scale, vec.z * scale);
 
-          // Tiny planet core
           const core = new THREE.Mesh(
             new THREE.SphereGeometry(p.radius, 24, 24),
             new THREE.MeshBasicMaterial({
@@ -329,7 +327,6 @@
           core.position.copy(pos);
           planetsGroup.add(core);
 
-          // Subtle glow (not overpowering)
           const glow = new THREE.Mesh(
             new THREE.SphereGeometry(p.radius * 2.2, 16, 16),
             new THREE.MeshBasicMaterial({
@@ -342,7 +339,6 @@
           glow.position.copy(pos);
           planetsGroup.add(glow);
 
-          // Saturn's ring (very subtle)
           if (p.name === 'Saturn') {
             const ring = new THREE.Mesh(
               new THREE.RingGeometry(p.radius * 2.2, p.radius * 3.0, 32),
@@ -372,7 +368,6 @@
         starField.material.uniforms.time.value = t;
       }
 
-      // Very slow rotation for immersion
       if (starField) starField.rotation.y += 0.0001;
       if (planetsGroup) planetsGroup.rotation.y += 0.0001;
 
